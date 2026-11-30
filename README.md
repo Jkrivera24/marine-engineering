@@ -42,3 +42,11 @@ Tabs: **Food** · **Train** · **Progress**
 
 On phone: open in browser → **Add to Home Screen**. Data stays on device.
 The Excel source remains at [`docs/fitness/`](./docs/fitness/) if you still want Google Sheets.
+
+## Ember
+
+A pocket shelf of five-minute original briefings, in the spirit of a bite-sized book app. Illustrations and idea text are original. They are not excerpts from the books.
+
+Open: [`app/ember/`](./app/ember/) → `http://localhost:8080/app/ember/`
+
+Pick a starting style, then listen, stash ideas, and reorder the shelf. Playback uses the device voice when one is available. Saved ideas stay in the browser.

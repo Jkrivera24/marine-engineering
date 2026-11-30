@@ -1,0 +1,17 @@
+{
+  "name": "Ember",
+  "short_name": "Ember",
+  "description": "Five-minute original briefings inspired by standout books.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#F3F1EC",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
