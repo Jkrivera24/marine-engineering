@@ -18,6 +18,7 @@ Guides and templates:
 - [AMS / UMS procedures](./docs/ams-procedures.md)
 - [Investigation template](./docs/templates/alarm-investigation.md)
 - [Inhibit register](./docs/templates/inhibit-register.md)
+- [Generator engine OMD troubleshooting](./docs/omd/Generator_Engine_OMD_Troubleshooting.xlsx) — Graviner Mk6 fault layout (job aid, case log, register, photos)
 
 ### Run locally
 
