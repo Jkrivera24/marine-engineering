@@ -43,6 +43,22 @@ Tabs: **Food** · **Train** · **Progress**
 On phone: open in browser → **Add to Home Screen**. Data stays on device.
 The Excel source remains at [`docs/fitness/`](./docs/fitness/) if you still want Google Sheets.
 
+## Engine Journal
+
+Daily journal for the engine room: the work on each watch, and troubleshooting ideas kept until they are proved or parked.
+
+Open the app from the `journal/` project:
+
+```bash
+cd journal
+npm install
+env -u DATABASE_URL npm run dev
+```
+
+Then open `http://127.0.0.1:3000`.
+
+Each signed-in engineer has their own pages. A watch holds the passage, plant note, jobs, and handover. Ideas can stand alone or stay attached to the watch where they came up.
+
 ## Ember
 
 A pocket shelf of five-minute original briefings, in the spirit of a bite-sized book app. Illustrations and idea text are original. They are not excerpts from the books.
