@@ -1,0 +1,19 @@
+{
+  "name": "PSC Round",
+  "short_name": "PSC Round",
+  "description": "Onboard PSC readiness checks for every ship visit",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d7e4ea",
+  "theme_color": "#0b2a38",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

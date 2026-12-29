@@ -51,3 +51,15 @@ A pocket shelf of five-minute original briefings, in the spirit of a bite-sized 
 Open: [`app/ember/`](./app/ember/) → `http://localhost:8080/app/ember/`
 
 Pick a starting style, then listen, stash ideas, and reorder the shelf. Playback uses the device voice when one is available. Saved ideas stay in the browser.
+
+## PSC Round
+
+Onboard PSC readiness app for every ship visit:
+
+- Arrival check, regular round of high-detention items, and full check before PSC
+- Defect notes that stay open until a later round marks them OK
+- Searchable Paris / Tokyo deficiency codes and Form B action codes
+
+Open: [`app/psc/`](./app/psc/) → `http://localhost:8080/app/psc/`
+
+On phone: open in browser → **Add to Home Screen**. Checks stay on the device.
