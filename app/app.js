@@ -1,15 +1,20 @@
+import { mountSafetyDevices } from "./safety-devices.js";
+
 const state = {
   view: "home",
   contextId: null,
   symptomId: null,
   stepIndex: 0,
   data: null,
+  safetyCatalog: null,
+  safetyMount: null,
 };
 
 const els = {
   views: {
     home: document.getElementById("view-home"),
     troubleshoot: document.getElementById("view-troubleshoot"),
+    safety: document.getElementById("view-safety"),
     reference: document.getElementById("view-reference"),
     checklist: document.getElementById("view-checklist"),
   },
@@ -17,18 +22,27 @@ const els = {
   progress: document.getElementById("wizard-progress"),
   safetyStrip: document.getElementById("safety-strip"),
   safetyList: document.getElementById("safety-list"),
+  safetyRoot: document.getElementById("safety-root"),
   copyBtn: document.getElementById("copy-checklist"),
   copyStatus: document.getElementById("copy-status"),
   form: document.getElementById("checklist-form"),
 };
 
 async function loadData() {
-  const res = await fetch("./data/procedures.json");
-  if (!res.ok) throw new Error("Could not load procedures.json");
-  state.data = await res.json();
+  const [procRes, safetyRes] = await Promise.all([
+    fetch("./data/procedures.json"),
+    fetch("./data/safety-devices.json"),
+  ]);
+  if (!procRes.ok) throw new Error("Could not load procedures.json");
+  if (!safetyRes.ok) throw new Error("Could not load safety-devices.json");
+  state.data = await procRes.json();
+  state.safetyCatalog = await safetyRes.json();
   els.safetyList.innerHTML = state.data.safetyRules
     .map((rule) => `<li>${escapeHtml(rule)}</li>`)
     .join("");
+  if (els.safetyRoot && !state.safetyMount) {
+    state.safetyMount = mountSafetyDevices(els.safetyRoot, state.safetyCatalog);
+  }
 }
 
 function escapeHtml(value) {
@@ -64,6 +78,10 @@ function setView(view) {
     renderWizard();
   } else {
     els.safetyStrip.hidden = true;
+  }
+
+  if (view === "safety" && state.safetyCatalog && els.safetyRoot && !state.safetyMount) {
+    state.safetyMount = mountSafetyDevices(els.safetyRoot, state.safetyCatalog);
   }
 
   if (view !== "home") {

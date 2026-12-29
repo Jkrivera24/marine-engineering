@@ -8,12 +8,14 @@ Interactive troubleshooting for:
 
 - **BAM unlisted alerts** (IEC 62923-2 manufacturer IDs `10000–9999999`)
 - **AMS/UMS points** missing from the approved alarm list
+- **Safety devices testing** — per machinery: sensor, method, how-to, typical settings, with reference + your own photos
 
 Open the desk: [`app/index.html`](./app/index.html)
 
 Guides and templates:
 
 - [Unlisted alarm troubleshooting](./docs/unlisted-alarms.md)
+- [Safety devices testing](./docs/safety-devices/README.md)
 - [BAM identifier ranges](./docs/bam-identifiers.md)
 - [AMS / UMS procedures](./docs/ams-procedures.md)
 - [Investigation template](./docs/templates/alarm-investigation.md)
