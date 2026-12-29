@@ -1,0 +1,970 @@
+{
+  "title": "Marine vessel safety devices testing",
+  "disclaimer": "Typical shipboard guidance only. Always use the vessel set-point schedule, maker IOM, class rules, and company SMS. Record measured trip values. Photos: attach your own test evidence; reference photos are examples where provided.",
+  "photoGuide": [
+    "Take clear, well-lit photos of the device, set-point plate, and AMS/HMI screen.",
+    "Include an independent gauge or tester in frame when proving a trip.",
+    "Photos stay on this device until you export or clear them."
+  ],
+  "machinery": [
+    {
+      "id": "main-engine",
+      "name": "Main engine",
+      "summary": "Propulsion diesel \u2014 LO, cooling, OMD, overspeed, emergency stops.",
+      "devices": [
+        {
+          "name": "Main L.O. pressure low \u2014 alarm / slow-down",
+          "function": "Alarm \u2192 Slow Down",
+          "sensor": "Pressure transmitter / switch on main L.O. supply line",
+          "method": "Test at sensor (prefer) or calibrated signal injector",
+          "how": [
+            "Confirm running plant is safe for a temporary low-pressure simulation, or test on stopped engine with priming pump as maker allows.",
+            "Fit independent calibrated gauge at the test point.",
+            "Lower pressure slowly (bleed / throttle test cock) or inject falling signal to the transmitter.",
+            "Confirm AMS alarm, audible, extension, then slow-down command.",
+            "Restore pressure; verify clear and log measured trip value."
+          ],
+          "settings": "Ship-specific. Typical order: alarm above shut-down. Example band often ~1.5\u20132.5 bar alarm with lower shut-down \u2014 use set-point schedule.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Main L.O. pressure low \u2014 shut-down",
+          "function": "Shut Down",
+          "sensor": "Pressure switch / transmitter (safety channel)",
+          "method": "Test / simulate per maker",
+          "how": [
+            "Same as low L.O. alarm path but confirm safety system shut-down (fuel stop / air stop as fitted).",
+            "Verify manual reset requirement before restart.",
+            "Do not leave override engaged after test."
+          ],
+          "settings": "Below alarm set-point. Exact bar value from maker / class-approved list.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Oil mist detector \u2014 high mist",
+          "function": "Alarm / Slow Down / Shut Down (as fitted)",
+          "sensor": "Optical oil-mist detector heads on crankcase / bearing compartments",
+          "method": "Simulate (maker test mode) \u2014 do not open live crankcase for routine test",
+          "how": [
+            "Enter detector test/simulate mode per maker (e.g. Graviner Mk6).",
+            "Confirm each unit address and LED/fault status before test.",
+            "Run high-mist simulation; confirm AMS + safety action.",
+            "Clear test mode; verify heads return to normal.",
+            "Photograph LED panel, address wheels, and AMS first-up."
+          ],
+          "settings": "Maker concentration threshold (often expressed as % of LEL / optical density). Confirm in OMD manual + AMS list.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [
+            {
+              "src": "../docs/omd/images/01-led-fault-panel.png",
+              "caption": "OMD LED / fault panel (reference)"
+            },
+            {
+              "src": "../docs/omd/images/05-address-wheels-a.png",
+              "caption": "Detector address wheels"
+            },
+            {
+              "src": "../docs/omd/images/02-replacement-heads.png",
+              "caption": "Replacement detector heads"
+            }
+          ],
+          "photoTips": [
+            "LED/fault panel",
+            "Address wheels",
+            "AMS OMD alarm text",
+            "Any replaced head serial"
+          ]
+        },
+        {
+          "name": "Overspeed shut-down",
+          "function": "Shut Down",
+          "sensor": "Speed pickup / governor overspeed unit / electronic speed sensor",
+          "method": "Simulate annually (do not overspeed the running engine)",
+          "how": [
+            "Use maker-approved overspeed test / simulation only.",
+            "Confirm fuel shut-off / air stop operates.",
+            "Verify reset procedure and that engine will not restart until reset.",
+            "Record test RPM or simulated threshold."
+          ],
+          "settings": "Typically ~110\u2013115% MCR speed (maker/class). Record exact RPM from schedule.",
+          "interval": "12 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Emergency stop \u2014 bridge / ECR / local",
+          "function": "Shut Down",
+          "sensor": "Hard-wired emergency stop pushbuttons + safety system inputs",
+          "method": "Function test",
+          "how": [
+            "With plant prepared and bridge informed, press each E-stop in turn (or as SMS allows during harbour trials).",
+            "Confirm engine stops / fuel cut.",
+            "Reset each station; verify ready indication."
+          ],
+          "settings": "Hard trip \u2014 no set-point. All stations must work independently.",
+          "interval": "3 months",
+          "responsibility": "E/O, 2/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Jacket cooling water high temperature",
+          "function": "Alarm / Slow Down",
+          "sensor": "RTD / thermocouple / thermostat on JCW outlet",
+          "method": "Test with calibrated temperature source or signal injection",
+          "how": [
+            "Compare AMS reading with local gauge.",
+            "Heat sensor in controlled bath or inject rising mA/\u00b0C signal.",
+            "Confirm alarm then slow-down as listed.",
+            "Photograph bath/injector reading next to AMS."
+          ],
+          "settings": "Ship-specific \u00b0C. Alarm usually below slow-down. Example 2-stroke bands often ~90\u201395 \u00b0C alarm \u2014 verify schedule.",
+          "interval": "3 months",
+          "responsibility": "E/O, 2/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Exhaust gas deviation / high outlet",
+          "function": "Alarm / Slow Down",
+          "sensor": "Exhaust thermocouples per cylinder + after turbine",
+          "method": "Test / compare",
+          "how": [
+            "Review live exhaust temperatures for outliers.",
+            "Inject high deviation or high absolute temp signal on one channel if maker allows.",
+            "Confirm AMS grouping and slow-down logic."
+          ],
+          "settings": "Deviation often \u00b140\u201350 \u00b0C from average (maker). High absolute per schedule.",
+          "interval": "3\u20136 months",
+          "responsibility": "E/O, 2/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aux-engine",
+      "name": "Auxiliary engine / generator",
+      "summary": "Diesel generators \u2014 LO, JCW, overspeed, remote/local start.",
+      "devices": [
+        {
+          "name": "Main L.O. low pressure \u2014 alarm & trip",
+          "function": "Alarm then Trip",
+          "sensor": "L.O. pressure switch / transmitter",
+          "method": "Test",
+          "how": [
+            "With engine safe to trip (or primed for static test), lower pressure / inject signal.",
+            "Confirm alarm first, then trip (breaker open / fuel stop as designed).",
+            "Reset and restore."
+          ],
+          "settings": "Two-stage: alarm above trip. Exact bar from generator set-point list.",
+          "interval": "3 months",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "JCW high temperature \u2014 alarm & trip",
+          "function": "Alarm then Trip",
+          "sensor": "JCW temperature sensor",
+          "method": "Test",
+          "how": [
+            "Raise temperature signal or use heater bath.",
+            "Confirm alarm then trip.",
+            "Check standby start of next DG if automation expects it."
+          ],
+          "settings": "Ship \u00b0C schedule \u2014 alarm before trip.",
+          "interval": "3 months",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Overspeed trip",
+          "function": "Trip",
+          "sensor": "Overspeed governor / electronic pickup",
+          "method": "Test / simulate",
+          "how": [
+            "Use maker overspeed test lever or electronic simulate.",
+            "Confirm fuel racks / stop solenoids trip.",
+            "Reset overspeed device before restart."
+          ],
+          "settings": "Typically ~110\u2013115% rated rpm.",
+          "interval": "6 months",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Standby engine auto-start",
+          "function": "Auto start function",
+          "sensor": "PMS / power-management start command + DG ready inputs",
+          "method": "Function test",
+          "how": [
+            "Simulate blackout / preferential trip / bus undervoltage per company procedure.",
+            "Confirm standby DG starts, closes breaker as designed.",
+            "Photograph PMS screen sequence."
+          ],
+          "settings": "Time limits per PMS (often start within seconds of undervoltage).",
+          "interval": "3 months",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-generator",
+      "name": "Emergency generator",
+      "summary": "Emergency DG \u2014 weekly/monthly runs plus safety trips.",
+      "devices": [
+        {
+          "name": "L.O. low pressure alarm",
+          "function": "Alarm",
+          "sensor": "L.O. pressure switch",
+          "method": "Test",
+          "how": [
+            "Simulate low pressure; confirm local + AMS/emergency panel alarm.",
+            "Do not disable protection for routine harbour use."
+          ],
+          "settings": "Per maker emergency DG list.",
+          "interval": "6 months",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Overspeed",
+          "function": "Trip",
+          "sensor": "Overspeed device",
+          "method": "Test",
+          "how": [
+            "Simulate overspeed; confirm fuel stop.",
+            "Reset and prove restart capability after test."
+          ],
+          "settings": "~110\u2013115% rated speed typical.",
+          "interval": "12 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Auto start on blackout",
+          "function": "Auto start / transfer",
+          "sensor": "Bus-tie / blackout detection + emergency switchboard logic",
+          "method": "Function test",
+          "how": [
+            "Follow SMS blackout drill with bridge/chief informed.",
+            "Confirm start, voltage/frequency, and essential consumers.",
+            "Photograph emergency switchboard status."
+          ],
+          "settings": "Start and supply emergency board within class time limits.",
+          "interval": "As per SMS / class (often monthly run + periodic blackout test)",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boiler",
+      "name": "Auxiliary boiler",
+      "summary": "Flame safeguard, water level cutouts, fuel limits.",
+      "devices": [
+        {
+          "name": "Flame failure",
+          "function": "Burner shut-down + alarm",
+          "sensor": "Flame scanner / UV / photocell",
+          "method": "Test \u2014 cause flame failure",
+          "how": [
+            "With burner firing (safe conditions), obscure/remove flame signal per maker.",
+            "Confirm fuel valves close, alarm sounds, purge sequence as programmed.",
+            "Measure/record shut-down time vs maker limit."
+          ],
+          "settings": "Shut-down time per flame safeguard maker (often a few seconds). Manual reset usually required.",
+          "interval": "1 month",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Low water level alarm",
+          "function": "Alarm",
+          "sensor": "Float / electrode / differential level probes",
+          "method": "Slowly lower water level",
+          "how": [
+            "Isolate carefully; lower level slowly with feed secured under watch.",
+            "Confirm alarm and indicator.",
+            "Restore level; never leave boiler unattended during level tests."
+          ],
+          "settings": "Alarm above cutout. Exact mm/% from boiler manual.",
+          "interval": "1 week",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Low water level cutout (upper & lower)",
+          "function": "Burner trip + alarm",
+          "sensor": "Low-water cutout probes / floats (two levels where fitted)",
+          "method": "Lower level to each cutout individually",
+          "how": [
+            "Test each cutout separately.",
+            "Confirm burner trip, audible/visible alarm on lower cutout.",
+            "Test manual reset after lower cutout."
+          ],
+          "settings": "Two-stage cutouts per boiler design. Record levels.",
+          "interval": "1 week",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Fuel oil pressure / temperature limits",
+          "function": "Burner shut-down",
+          "sensor": "FO pressure switch; FO temperature sensor (HFO)",
+          "method": "Lower pressure / temperature below limit",
+          "how": [
+            "Reduce FO pressure below combustion minimum; confirm shut-down and manual reset need.",
+            "For HFO, lower temperature below design; confirm shut-down."
+          ],
+          "settings": "Minimum FO pressure/temp for safe atomisation \u2014 maker plate.",
+          "interval": "As fitted / periodic",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Steam drum high pressure cutout",
+          "function": "Trip",
+          "sensor": "Pressure switch / transmitter on steam drum",
+          "method": "Test",
+          "how": [
+            "Raise pressure signal or carefully approach set-point under control.",
+            "Confirm fuel cut and alarm."
+          ],
+          "settings": "At or below relief valve set-point (class).",
+          "interval": "3 months",
+          "responsibility": "E/O, 3/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steering",
+      "name": "Steering gear",
+      "summary": "Hydraulic power units, tank level, overload, rudder failure alarm.",
+      "devices": [
+        {
+          "name": "Hydraulic tank low level",
+          "function": "Alarm (bridge + ER)",
+          "sensor": "Level switch on hydraulic reservoir",
+          "method": "Test",
+          "how": [
+            "Lower float / open test cock as maker allows.",
+            "Confirm bridge and ER audible/visual alarms."
+          ],
+          "settings": "Switch height per maker \u2014 before pump suction uncover.",
+          "interval": "3 months",
+          "responsibility": "E/O, 2/E, 2/O",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Power / phase failure & overload",
+          "function": "Alarm",
+          "sensor": "Motor starters, phase monitors, overload relays",
+          "method": "Test",
+          "how": [
+            "Simulate phase loss / trip overload as safe.",
+            "Confirm pilothouse and ER alarms per SOLAS/class."
+          ],
+          "settings": "Electrical protection settings per motor nameplate / drawings.",
+          "interval": "3 months",
+          "responsibility": "E/O, 2/E, 2/O",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Rudder failure / deviation alarm",
+          "function": "Alarm (pilothouse)",
+          "sensor": "Rudder angle feedback vs order",
+          "method": "Test",
+          "how": [
+            "Command a helm angle; compare feedback.",
+            "Induce \u22655\u00b0 difference if test mode exists; confirm alarm."
+          ],
+          "settings": "Often \u22655\u00b0 difference (e.g. USCG / class guidance).",
+          "interval": "3 months",
+          "responsibility": "E/O, 2/O",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Auto isolation / changeover",
+          "function": "Redundancy function",
+          "sensor": "Power unit isolation valves / electrical changeover",
+          "method": "Function test",
+          "how": [
+            "Fail one power unit; confirm alternate takes load without loss of steering.",
+            "Photograph panel status."
+          ],
+          "settings": "Changeover within class time \u2014 prove both units from local and remote.",
+          "interval": "3 months",
+          "responsibility": "E/O, 2/E, 2/O",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "Fire detection & fixed systems",
+      "summary": "Smoke/heat/flame detectors, CO2 release alarms, local mist.",
+      "devices": [
+        {
+          "name": "Smoke / heat / flame detectors",
+          "function": "Fire alarm",
+          "sensor": "Spot smoke, heat rate-of-rise, flame detectors",
+          "method": "Test with approved aerosol / heat pad / lamp \u2014 never open flame",
+          "how": [
+            "Select zone; apply maker-approved test medium.",
+            "Confirm panel address, audible general alarm path as SMS requires.",
+            "Reset and log detector ID + location + medium used.",
+            "Photograph detector and panel line."
+          ],
+          "settings": "Sensitivity per detector type (optical %/m, heat \u00b0C). Do not adjust without SMS.",
+          "interval": "Weekly (sample) / as SMS",
+          "responsibility": "E/O",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "CO2 cabinet door / release alarms",
+          "function": "Alarm + interlocks (fans/dampers as fitted)",
+          "sensor": "Door switch, release pressure switch / microswitches",
+          "method": "Test without releasing gas",
+          "how": [
+            "Open CO2 cabinet door \u2014 confirm alarm.",
+            "Prove release-alarm circuit with test switch if fitted \u2014 do not open cylinders.",
+            "Confirm machinery stops / dampers per cause-effect chart."
+          ],
+          "settings": "No concentration set-point \u2014 prove electrical/alarm path only for routine test.",
+          "interval": "1 month",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Local water-mist / hypermist tank low level",
+          "function": "Alarm",
+          "sensor": "FW tank level switch",
+          "method": "Test",
+          "how": [
+            "Operate level switch; confirm alarm at fire station / AMS."
+          ],
+          "settings": "Level before pump cavitation \u2014 maker.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/O",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bilge-ows",
+      "name": "Bilge & oily water separator",
+      "summary": "Bilge high-level floats and 15 ppm OCM functions.",
+      "devices": [
+        {
+          "name": "E/R bilge high level (each well)",
+          "function": "Alarm + extension",
+          "sensor": "Float / conductivity bilge switch",
+          "method": "Test",
+          "how": [
+            "Lift float or use test lever.",
+            "Confirm AMS location text, audible, duty extension.",
+            "Photograph well label + AMS tag."
+          ],
+          "settings": "Switch height as installed \u2014 typically low in well.",
+          "interval": "1 month",
+          "responsibility": "E/O, D/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Oily water separator \u2014 15 ppm alarm & 3-way valve",
+          "function": "Alarm + recirculate / stop",
+          "sensor": "Oil content meter (OCM)",
+          "method": "Test with check solution / maker test",
+          "how": [
+            "Introduce check fluid or use OCM test mode to raise ppm reading.",
+            "Confirm alarm, 3-way valve to recirculation, and bilge pump stop if interlocked.",
+            "Calibrate/verify OCM monthly as required.",
+            "Photograph OCM display and valve position."
+          ],
+          "settings": "Alarm typically at 15 ppm (MARPOL). Valve must not discharge overboard in alarm.",
+          "interval": "1 month",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-compressor",
+      "name": "Air compressors & reservoirs",
+      "summary": "Discharge temperature, LO pressure, auto cut-in/out.",
+      "devices": [
+        {
+          "name": "Discharge air high temperature \u2014 alarm & trip",
+          "function": "Alarm / Trip",
+          "sensor": "Temperature sensor on discharge line / stage",
+          "method": "Test",
+          "how": [
+            "Inject high temp signal or carefully observe during loaded run if SMS allows heat soak test.",
+            "Confirm trip stops compressor."
+          ],
+          "settings": "Per stage maker limit (\u00b0C).",
+          "interval": "3 months",
+          "responsibility": "E/O, 4/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "L.O. low pressure \u2014 alarm & trip",
+          "function": "Alarm / Trip",
+          "sensor": "L.O. pressure switch",
+          "method": "Test",
+          "how": [
+            "Simulate low LO pressure; confirm trip before bearing damage risk."
+          ],
+          "settings": "Bar value from compressor manual.",
+          "interval": "3 months",
+          "responsibility": "E/O, 4/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Main air reservoir auto cut-in / cut-out",
+          "function": "Pressure control",
+          "sensor": "Pressure switches on main air receivers",
+          "method": "Function test",
+          "how": [
+            "Bleed receiver slowly; note cut-in pressure and compressor start.",
+            "Build up; note cut-out pressure.",
+            "Photograph gauge at cut-in and cut-out."
+          ],
+          "settings": "Typical main starting air often ~25\u201330 bar band \u2014 use vessel values.",
+          "interval": "3 months",
+          "responsibility": "E/O, 4/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purifier",
+      "name": "Fuel / lube oil separators",
+      "summary": "Bowl open, water content, vibration, heater temps.",
+      "devices": [
+        {
+          "name": "Bowl open trip / no sludge discharge",
+          "function": "Trip / Alarm",
+          "sensor": "Bowl position sensors / discharge confirmation",
+          "method": "Test",
+          "how": [
+            "Follow maker test for bowl-open detection.",
+            "Confirm feed stops / alarm."
+          ],
+          "settings": "Digital status \u2014 prove cause-effect chart.",
+          "interval": "3 months",
+          "responsibility": "E/O, 4/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Discharge oil high water content",
+          "function": "Alarm",
+          "sensor": "Water-in-oil sensor / transducer",
+          "method": "Test",
+          "how": [
+            "Use maker test function or known wet sample if allowed.",
+            "Confirm alarm and any auto dump/recirc."
+          ],
+          "settings": "% water threshold per maker/AMS list.",
+          "interval": "3 months",
+          "responsibility": "E/O, 4/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Heater outlet temperature high / low",
+          "function": "Alarm",
+          "sensor": "RTD on heater outlet",
+          "method": "Test",
+          "how": [
+            "Adjust set-point briefly or inject signal; confirm alarms.",
+            "Restore set-points immediately."
+          ],
+          "settings": "FO/LO separating temperature band from maker (e.g. FO often ~95\u201398 \u00b0C class \u2014 verify).",
+          "interval": "3 months",
+          "responsibility": "E/O, 4/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switchboard",
+      "name": "Main switchboard / ACB",
+      "summary": "Overload, preferential trip, reverse power, insulation.",
+      "devices": [
+        {
+          "name": "Preferential trip",
+          "function": "Load shed",
+          "sensor": "ACB / PMS preferential trip stages",
+          "method": "Test / simulate",
+          "how": [
+            "Simulate overload stage; confirm non-essential groups trip in order.",
+            "Photograph PMS event list."
+          ],
+          "settings": "Current/time stages per coordination study.",
+          "interval": "6 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Reverse power trip",
+          "function": "ACB trip",
+          "sensor": "Reverse power relay",
+          "method": "Test",
+          "how": [
+            "Inject reverse power secondary quantities with relay test set if available, or maker simulate.",
+            "Confirm ACB trip."
+          ],
+          "settings": "kW and time delay per relay setting sheet.",
+          "interval": "6 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Insulation resistance alarm (440 V / LV)",
+          "function": "Alarm",
+          "sensor": "Insulation monitoring device (IMD)",
+          "method": "Check set-point",
+          "how": [
+            "Verify IMD set-point and lamp/alarm test.",
+            "Investigate any standing earth before UMS."
+          ],
+          "settings": "Commonly alarm around 100 k\u03a9 class for 440 V systems \u2014 confirm vessel IMD setting.",
+          "interval": "1 month",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inert-gas",
+      "name": "Inert gas plant (tankers)",
+      "summary": "O\u2082, pressure, scrubber, deck seal interlocks.",
+      "devices": [
+        {
+          "name": "High O\u2082 alarm / trip",
+          "function": "Alarm / recirculate / trip",
+          "sensor": "O\u2082 analyser",
+          "method": "Test with span gas",
+          "how": [
+            "Apply certified span gas.",
+            "Confirm alarm and trip/recirc actions.",
+            "Photograph analyser reading."
+          ],
+          "settings": "Alarm often 5% O\u2082; trip/recirc per IG manual (commonly \u22648% delivery limit context \u2014 use ship list).",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "IG outlet high temperature",
+          "function": "Alarm / blower shut-down",
+          "sensor": "Temperature sensor after blower / scrubber outlet",
+          "method": "Test",
+          "how": [
+            "Inject high temp signal; confirm blowers stop and gas valve closes as designed."
+          ],
+          "settings": "Example reference values sometimes 65 \u00b0C alarm / 75 \u00b0C shut-down (USCG-related) \u2014 verify vessel.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Extra low IG pressure (COPT shut-down)",
+          "function": "Trip cargo oil pumps",
+          "sensor": "Pressure transmitter on IG main",
+          "method": "Test",
+          "how": [
+            "Lower pressure signal; confirm COPT shut-down interlock.",
+            "Bridge/CCR informed."
+          ],
+          "settings": "Example ~100 mm H\u2082O extra-low \u2014 use approved set-point list.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Deck seal water low level / low flow",
+          "function": "Blower shut-down",
+          "sensor": "Level / flow switches on deck seal",
+          "method": "Test",
+          "how": [
+            "Operate switches; confirm blowers stop.",
+            "Restore seal water before IG ops."
+          ],
+          "settings": "Switch positions per maker.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fridge-ac",
+      "name": "A/C & refrigeration",
+      "summary": "HP/LP cuts, LO differential, cold-room personnel alarm.",
+      "devices": [
+        {
+          "name": "Discharge pressure high trip",
+          "function": "Compressor trip",
+          "sensor": "HP pressure switch",
+          "method": "Test",
+          "how": [
+            "Raise head pressure carefully or use test port per maker.",
+            "Confirm trip and manual reset."
+          ],
+          "settings": "bar(g) from refrigerant type & maker plate.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Suction pressure low cut-out",
+          "function": "Compressor cut-out",
+          "sensor": "LP pressure switch",
+          "method": "Test",
+          "how": [
+            "Throttle suction / use test function; confirm cut-out."
+          ],
+          "settings": "bar(g) from maker.",
+          "interval": "3 months",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        },
+        {
+          "name": "Personnel in cold room alarm",
+          "function": "Alarm",
+          "sensor": "Cold-room panic button / door alarm",
+          "method": "Test",
+          "how": [
+            "Press inside alarm; confirm ER/bridge/galley notification path.",
+            "Photograph button and receiving panel."
+          ],
+          "settings": "No set-point \u2014 prove end-to-end weekly.",
+          "interval": "1 week",
+          "responsibility": "E/O, C/E",
+          "photos": [],
+          "photoTips": [
+            "Photograph the sensor/transmitter tag plate",
+            "Photograph AMS/HMI alarm text and value at trip",
+            "Photograph independent gauge or test kit reading"
+          ]
+        }
+      ]
+    }
+  ]
+}

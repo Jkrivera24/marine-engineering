@@ -23,6 +23,7 @@
     </a>
     <nav class="topnav" aria-label="Primary">
       <button type="button" data-nav="troubleshoot">Troubleshoot</button>
+      <button type="button" data-nav="safety">Safety devices</button>
       <button type="button" data-nav="reference">ID ranges</button>
       <button type="button" data-nav="checklist">Checklist</button>
     </nav>
@@ -38,6 +39,7 @@
         </p>
         <div class="cta-row">
           <button type="button" class="btn primary" data-nav="troubleshoot">Start troubleshooting</button>
+          <button type="button" class="btn ghost" data-nav="safety">Safety device tests</button>
           <button type="button" class="btn ghost" data-nav="reference">View identifier ranges</button>
         </div>
       </div>
@@ -83,6 +85,15 @@
         <h3>Standing rules</h3>
         <ul id="safety-list"></ul>
       </div>
+    </section>
+
+    <section class="panel hidden" id="view-safety" aria-labelledby="safety-title">
+      <div class="panel-head">
+        <p class="eyebrow">PMS-style field list</p>
+        <h2 id="safety-title">Safety devices testing</h2>
+        <p class="support">Per machinery: sensor, test method, how to do it, typical settings — and attach photos of your test.</p>
+      </div>
+      <div id="safety-root" class="wizard-stage"></div>
     </section>
 
     <section class="panel hidden" id="view-reference" aria-labelledby="ref-title">
@@ -211,7 +222,7 @@
 
   <footer class="site-footer">
     <p>Operational reference for marine engineers and ETOs. Align actions with maker manuals, class rules, and company SMS.</p>
-    <p><a href="../docs/unlisted-alarms.md">Full guide</a> · <a href="../docs/templates/alarm-investigation.md">Investigation template</a></p>
+    <p><a href="../docs/unlisted-alarms.md">Full guide</a> · <a href="../docs/safety-devices/README.md">Safety devices</a> · <a href="../docs/templates/alarm-investigation.md">Investigation template</a></p>
   </footer>
 
   <script src="app.js" type="module"></script>
