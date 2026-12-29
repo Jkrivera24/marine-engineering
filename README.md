@@ -57,7 +57,7 @@ env -u DATABASE_URL npm run dev
 
 Then open `http://127.0.0.1:3000`.
 
-Each signed-in engineer has their own pages. A watch holds the passage, plant note, jobs, and handover. Ideas can stand alone or stay attached to the watch where they came up.
+A signed-in engineer has their own pages. On a public link, the journal opens without sign-in and keeps that browser’s entries. A watch holds the passage, plant note, jobs, and handover. Ideas can stand alone or stay attached to the watch where they came up.
 
 ## Ember
 

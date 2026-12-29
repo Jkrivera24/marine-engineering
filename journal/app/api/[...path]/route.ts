@@ -1,4 +1,4 @@
-import { requireIdentity } from "../../../cursor/identity";
+import { resolveCaller, withCookie } from "../../../lib/visitor";
 import {
   addIdea,
   addWork,
@@ -27,7 +27,6 @@ import {
   systemOf,
 } from "../../../lib/http";
 import { LIMITS } from "../../../lib/constants";
-import { dataOwner } from "../../../lib/owner";
 import type { IdeaStatus } from "../../../lib/types";
 
 export const runtime = "nodejs";
@@ -36,20 +35,21 @@ export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ path: string[] }> };
 
 async function handle(method: string, request: Request, context: Context): Promise<Response> {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) return identity;
+  const caller = await resolveCaller(request);
+  if (caller instanceof Response) return caller;
   if (method !== "GET" && method !== "HEAD") {
     const denied = rejectCrossSite(request);
-    if (denied) return denied;
+    if (denied) return withCookie(denied, caller.setCookie);
   }
   const { path } = await context.params;
-  if (!path || path.length > 3) return json({ error: "Not found." }, 404);
+  if (!path || path.length > 3) return withCookie(json({ error: "Not found." }, 404), caller.setCookie);
   try {
-    return await dispatch(method, path.join("/"), request, dataOwner(identity), identity.name);
+    const response = await dispatch(method, path.join("/"), request, caller.owner, caller.name);
+    return withCookie(response, caller.setCookie);
   } catch (error) {
-    if (error instanceof HttpError) return json({ error: error.message }, error.status);
+    if (error instanceof HttpError) return withCookie(json({ error: error.message }, error.status), caller.setCookie);
     console.error("journal request failed");
-    return json({ error: "Could not save that just now." }, 500);
+    return withCookie(json({ error: "Could not save that just now." }, 500), caller.setCookie);
   }
 }
 
@@ -62,7 +62,7 @@ async function dispatch(
 ): Promise<Response> {
   const url = new URL(request.url);
 
-  if (method === "GET" && key === "me") {
+  if (method === "GET" && (key === "me" || key === "session")) {
     return json({ name: name.trim() || "Engineer" });
   }
   if (method === "GET" && key === "summary") {

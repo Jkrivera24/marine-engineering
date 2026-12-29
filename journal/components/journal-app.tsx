@@ -144,6 +144,7 @@ export default function JournalApp({ initialName, signedIn }: { initialName: str
     setLoadError(null);
     try {
       const snap = pageRef.current;
+      await api<{ name: string }>("/api/session");
       const [summary, payload] = await Promise.all([
         api<Summary>("/api/summary"),
         api<DayPayload>(`/api/day?date=${encodeURIComponent(snap.date)}&watch=${encodeURIComponent(snap.watch)}`),
@@ -477,7 +478,7 @@ export default function JournalApp({ initialName, signedIn }: { initialName: str
   }, [notice]);
 
   useEffect(() => {
-    if (view !== "ideas" || ideasLoaded) return;
+    if (!ready || view !== "ideas" || ideasLoaded) return;
     let cancelled = false;
     api<IdeaList>("/api/ideas")
       .then((result) => {
@@ -492,11 +493,11 @@ export default function JournalApp({ initialName, signedIn }: { initialName: str
     return () => {
       cancelled = true;
     };
-  }, [view, ideasLoaded]);
+  }, [ready, view, ideasLoaded]);
 
   useEffect(() => {
     const query = search.trim();
-    if (!resultsOpen || query.length < 2) {
+    if (!ready || !resultsOpen || query.length < 2) {
       setHits(null);
       return;
     }
@@ -511,7 +512,7 @@ export default function JournalApp({ initialName, signedIn }: { initialName: str
         });
     }, 250);
     return () => clearTimeout(timer);
-  }, [search, resultsOpen]);
+  }, [ready, search, resultsOpen]);
 
   if (!signedIn) {
     return (
@@ -816,7 +817,11 @@ export default function JournalApp({ initialName, signedIn }: { initialName: str
             )}
           </main>
         </div>
-        <p className="footnote">Each engineer keeps their own pages. Jobs stay on the watch. Ideas stay until you resolve or park them.</p>
+        <p className="footnote">
+          {initialName === "This browser"
+            ? "Entries on this link stay in this browser. Jobs stay on the watch. Ideas stay until you resolve or park them."
+            : "Each engineer keeps their own pages. Jobs stay on the watch. Ideas stay until you resolve or park them."}
+        </p>
       </div>
       <datalist id="systems">
         {systems.map((system) => (
